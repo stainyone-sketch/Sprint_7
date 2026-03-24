@@ -1,7 +1,7 @@
-import requests
 import random
 import string
-from constants import BASE_URL, COURIER_CREATE
+from constants import BASE_URL
+from api.courier_api import CourierAPI
 
 def generate_random_string(length=10):
     letters = string.ascii_lowercase
@@ -29,15 +29,9 @@ def make_order_payload(first_name=None, last_name=None, address=None, metro_stat
     }
 
 def register_new_courier_and_return_login_password():
-    def generate_random_string(length):
-        letters = string.ascii_lowercase
-        return ''.join(random.choice(letters) for i in range(length))
-
-    login = generate_random_string(10)
-    password = generate_random_string(10)
-    first_name = generate_random_string(10)
-    payload = {"login": login, "password": password, "firstName": first_name}
-    response = requests.post(f"{BASE_URL}{COURIER_CREATE}", data=payload)
+    api = CourierAPI(BASE_URL)
+    payload = make_courier_payload()
+    response = api.create_courier(payload, expected_status=None)
     if response.status_code == 201:
-        return [login, password, first_name]
+        return [payload["login"], payload["password"], payload["firstName"]]
     return []

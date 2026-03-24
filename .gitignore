@@ -4,7 +4,6 @@ env/
 ENV/
 env.bak/
 venv.bak/
-allure-results
 __pycache__/
 *.pyc
 *.pyo
