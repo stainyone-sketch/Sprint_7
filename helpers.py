@@ -28,10 +28,3 @@ def make_order_payload(first_name=None, last_name=None, address=None, metro_stat
         "color": color or []
     }
 
-def register_new_courier_and_return_login_password():
-    api = CourierAPI(BASE_URL)
-    payload = make_courier_payload()
-    response = api.create_courier(payload, expected_status=None)
-    if response.status_code == 201:
-        return [payload["login"], payload["password"], payload["firstName"]]
-    return []
